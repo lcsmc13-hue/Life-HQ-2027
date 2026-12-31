@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eee9df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Life HQ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Life HQ · 2027</title>
+<style>
+:root{--bg:#f5f2ec;--paper:#fffefa;--ink:#302d28;--muted:#81796e;--line:#e7e0d5;--gold:#a78b60;--gold2:#d8c6a6;--sage:#7c8875;--rose:#b68d82;--shadow:0 10px 30px #473c2910}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}
+header{padding:22px 4px 16px;display:flex;align-items:center;justify-content:space-between}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}.brand{font:500 29px Georgia,serif;letter-spacing:.2px;margin:5px 0}.sub{color:var(--muted);font-size:12px}.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:50%;width:42px;height:42px;color:var(--gold);font-size:18px}
+.hero{background:linear-gradient(135deg,#e9e2d6,#f7f4ee 72%);border:1px solid #e3dacb;border-radius:22px;padding:22px;margin:4px 0 17px;box-shadow:var(--shadow)}.hero h2{font:italic 25px Georgia,serif;margin:8px 0}.hero p{color:#71695e;line-height:1.5;margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font:24px Georgia,serif;margin-top:7px}.section-title{font:20px Georgia,serif;margin:22px 2px 11px}.card{margin:10px 0}.card h3{font:18px Georgia,serif;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:14px;text-align:left;color:var(--ink);min-height:83px}.tile .ico{font-size:20px;display:block;margin-bottom:7px}.tile b{font-size:13px;font-weight:600}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fbf9f4f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:10}.navbtn{border:0;background:none;color:#8c8479;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;padding:4px 2px}.navbtn span{font-size:19px}.navbtn.active{color:var(--gold);font-weight:700}
+label{display:block;color:var(--muted);font-size:11px;margin:12px 0 5px}input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--ink);outline:none}textarea{min-height:78px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.btn{background:var(--ink);color:#fff;border:0;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:600}.btn.secondary{background:#eee8dd;color:var(--ink)}.btn.small{padding:8px 10px}.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0ece5;font-size:13px}.check input{width:18px;height:18px;accent-color:var(--sage);margin:0}.check.done span{text-decoration:line-through;color:#a49c90}.progress{height:7px;background:#eee9e0;border-radius:8px;overflow:hidden;margin:9px 0}.progress i{height:100%;display:block;background:var(--sage);border-radius:8px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eee9df;color:#75664e;font-size:10px;font-weight:700}.money{font:25px Georgia,serif}.split{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:8px 12px;font-size:11px;color:var(--muted)}.tabs button.active{background:#e8dfd1;color:#5d4c32;border-color:#d7c6aa}
+footer{text-align:center;color:#a39a8e;font-size:10px;padding:20px 0}.hidden{display:none!important}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">YOUR PERSONAL OPERATING SYSTEM</div><div class="brand" id="brand">Life HQ</div><div class="sub">2027 · Less chaos. More intention.</div></div><button class="iconbtn" onclick="show('profile')" aria-label="Profile">✧</button></header>
+<main id="view"></main>
+<footer>PRIVATE ON THIS DEVICE · LIFE HQ 2027</footer>
+</div>
+<nav id="nav">
+<button class="navbtn active" data-page="home"><span>⌂</span>Home</button>
+<button class="navbtn" data-page="budget"><span>＄</span>Budget</button>
+<button class="navbtn" data-page="fitness"><span>✳</span>Fitness</button>
+<button class="navbtn" data-page="meals"><span>◒</span>Meals</button>
+<button class="navbtn" data-page="skin"><span>✧</span>Skin</button>
+<button class="navbtn" data-page="clean"><span>⌂</span>Cleaning</button>
+<button class="navbtn" data-page="shop"><span>▣</span>Shop</button>
+</nav>
+<script>
+const KEY='life-hq-2027-v1';
+const defaults={
+ name:'Life HQ',income:590,expenses:{housing:0,bills:0,debt:0,transport:0,groceries:0,other:0,savings:0},
+ fitnessGoal:'Build muscle as a beginner',equipment:'30kg weights, barbell and pull-up bar',
+ workouts:[
+  {day:'Monday',name:'Full body A',items:['Squat · 2 × 8–12','Barbell row · 2 × 8–12','Floor press · 2 × 8–12']},
+  {day:'Wednesday',name:'Full body B',items:['Romanian deadlift · 2 × 8–12','Glute bridge · 2 × 10–12','Overhead press · 2 × 8–12']},
+  {day:'Friday',name:'Full body A',items:['Squat · 2 × 8–12','Barbell row · 2 × 8–12','Assisted pull-up or alternative · 2 sets','Core · 2 sets']}
+ ],
+ mealPrefs:'High protein; no vegetables, fish, sauces or eggs. Fussy eater.',
+ mealNotes:'Chicken and rice; beef mince pasta with cheese; chicken and cheese wraps; Greek yoghurt with oats and banana; protein oats.',
+ morning:['Gentle cleanser','Lightweight moisturiser','SPF 30–50+'],evening:['Gentle cleanser','Moisturiser'],
+ skinType:'Combination',
+ cleaning:['Make beds','Wash dishes / kitchen reset','Bedrooms','Bathroom','Laundry','Kitchen','Living room','Floors','Dusting','Fridge and food storage','Decluttering','Household paperwork'],
+ shopTasks:['Research products and trends','Write video hooks','Film 3 videos','Publish 3 videos','Reply to comments','Review sales and commissions'],
+ shopRevenue:0,shopOrders:0,shopVideos:0,
+ careHours:'1–2 hours daily',careNote:'Daily caring responsibilities for Dad; no regular respite.',
+ priorities:['Check today’s priorities','Dad’s care needs','One household task','One personal goal','Rest / self-care'],
+ notes:'',checks:{}, workoutLog:[], mealList:'',shoppingList:'',contentIdeas:'', lastReset:''
+};
+let data=load();
+function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return '£'+Number(n||0).toFixed(2)}
+function show(page){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('nav').classList.toggle('hidden',page==='profile');render(page)}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+function field(label,key,val,type='text'){return `<label>${label}</label><input type="${type}" value="${esc(val)}" data-key="${key}">`}
+function textarea(label,key,val){return `<label>${label}</label><textarea data-key="${key}">${esc(val)}</textarea>`}
+function bind(){document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('change',()=>{let k=el.dataset.key;let parts=k.split('.');if(parts.length===2)data[parts[0]][parts[1]]=el.type==='number'?Number(el.value):el.value;else data[k]=el.type==='number'?Number(el.value):el.value;save();if(k.startsWith('expenses.')||k==='income')render(current)}))}
+let current='home';
+function checkList(items,key){return items.map((x,i)=>`<label class="check ${data.checks[key+'_'+i]?'done':''}"><input type="checkbox" ${data.checks[key+'_'+i]?'checked':''} onchange="toggleCheck('${key}_${i}',this.checked)"><span>${esc(x)}</span></label>`).join('')}
+function toggleCheck(k,v){data.checks[k]=v;save();render(current)}
+function render(page){
+ current=page;let v=document.getElementById('view'),e=data.expenses,total=Object.values(e).reduce((a,b)=>a+Number(b||0),0),left=Number(data.income)-total;
+ let html='';
+ if(page==='home'){
+ html=`<section class="hero"><div class="eyebrow">A CALMER WAY TO MANAGE IT ALL</div><h2>Small steps. Big changes.</h2><p>Your life, your goals, your pace. Caring for Dad is part of your day — not a reason to put your own wellbeing last.</p></section>
+ <div class="stats"><div class="stat"><small>Monthly income</small><strong>${money(data.income)}</strong></div><div class="stat"><small>Unallocated budget</small><strong>${money(left)}</strong></div><div class="stat"><small>Shop commission</small><strong>${money(data.shopRevenue)}</strong></div><div class="stat"><small>Care commitment</small><strong>1–2 hrs/day</strong></div></div>
+ <h2 class="section-title">Your departments</h2><div class="grid2">${[['budget','＄','Budget','Plan every pound'],['fitness','✳','Fitness','Build strength at home'],['meals','◒','Meal prep','Simple high-protein food'],['skin','✧','Skin care','AM and PM rituals'],['clean','⌂','Cleaning','A calmer home'],['shop','▣','TikTok Shop','Content and commissions']].map(a=>`<button class="tile" onclick="show('${a[0]}')"><span class="ico">${a[1]}</span><b>${a[2]}</b><small>${a[3]}</small></button>`).join('')}</div>
+ <h2 class="section-title">Today’s anchors</h2><div class="card"><p class="muted">Keep these flexible around Dad’s needs. One main task is enough on a demanding day.</p>${checkList(data.priorities,'daily')}</div>
+ <div class="card"><h3>Personal notes</h3>${textarea('Thoughts, reminders and ideas','notes',data.notes)}</div>`;
+ } else if(page==='budget'){
+ html=`<h2 class="section-title">Your money, with intention</h2><div class="card"><div class="eyebrow">MONTHLY TAKE-HOME INCOME</div>${field('Income (£)','income',data.income,'number')}<div class="money">${money(left)}</div><p class="muted">Unallocated after the expenses entered below. This is not confirmed disposable income until all essentials are included.</p></div><div class="card"><h3>Monthly allocations</h3>${Object.entries({housing:'Housing / household contribution',bills:'Bills / phone / subscriptions',debt:'Debt repayments',transport:'Transport',groceries:'Groceries',other:'Other essentials / personal care',savings:'Savings'}).map(([k,l])=>field(l+' (£)','expenses.'+k,e[k],'number')).join('')}<div class="split"><b>Total allocated</b><b>${money(total)}</b></div><div class="split"><b>Remaining</b><b style="color:${left<0?'#b34c42':'#71806b'}">${money(left)}</b></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,total/Math.max(1,data.income)*100))}%"></i></div></div><div class="card"><h3>Money priorities</h3><p class="muted">1. Essentials and food · 2. Minimum debt payments · 3. Small emergency buffer when affordable · 4. Personal and business extras only if there is room.</p></div>`;
+ } else if(page==='fitness'){
+ html=`<h2 class="section-title">Home strength studio</h2><div class="card"><span class="pill">BEGINNER · HOME GYM</span><h3>Your equipment</h3><p>${esc(data.equipment)}</p><p class="muted">Three non-consecutive sessions weekly. Start light, practise technique and leave recovery days between sessions.</p></div>${data.workouts.map((w,i)=>`<div class="card"><div class="split"><h3>${w.day} · ${w.name}</h3><span class="pill">2 sets</span></div>${w.items.map((it,j)=>`<label class="check"><input type="checkbox" onchange="logExercise('${i}_${j}',this.checked)"><span>${esc(it)}</span></label>`).join('')}<label>Weights / notes</label><input placeholder="Record weight, reps or how it felt" id="worknote${i}"></div>`).join('')}<div class="card"><h3>Workout log</h3>${textarea('Record progress, weights and personal bests','fitnessLog',data.fitnessLog||'')}</div><p class="muted">Pull-up bar: use foot-assisted reps or controlled negatives only if safe and comfortable. Stop for pain or dizziness. If you have health concerns, seek qualified advice before starting.</p>`;
+ } else if(page==='meals'){
+ html=`<h2 class="section-title">Simple fuel, made easier</h2><div class="card"><span class="pill">HIGH PROTEIN · YOUR FOOD PREFERENCES</span><p>${esc(data.mealPrefs)}</p>${textarea('Meal ideas and recipes','mealNotes',data.mealNotes)}${textarea('Weekly meal plan','mealList',data.mealList)}${textarea('Shopping list','shoppingList',data.shoppingList)}</div><div class="card"><h3>Easy starting ideas</h3><p>Chicken and rice · Beef mince pasta with cheese · Chicken and cheese wraps · Greek yoghurt with oats and banana · Protein oats.</p><p class="muted">A restricted food range can make fibre and micronutrients harder to obtain. Consider discussing nutrition with a GP or dietitian; no need to force unfamiliar foods suddenly.</p></div>`;
+ } else if(page==='skin'){
+ html=`<h2 class="section-title">Your combination-skin rituals</h2><div class="card"><h3>Morning · ☀️</h3>${checkList(data.morning,'morning')}</div><div class="card"><h3>Evening · ☾</h3>${checkList(data.evening,'evening')}</div><div class="card"><h3>Product notes</h3>${field('Skin type','skinType',data.skinType)}${textarea('Products, reactions and restock reminders','skinNotes',data.skinNotes||'')}</div>`;
+ } else if(page==='clean'){
+ html=`<h2 class="section-title">A calmer, organised home</h2><div class="card"><p class="muted">Choose one zone per day. The aim is a safe, functional home — not perfection.</p>${checkList(data.cleaning,'clean')}</div><div class="card"><h3>Weekly room-by-room plan</h3><p>Monday · Bedrooms<br>Tuesday · Bathroom<br>Wednesday · Laundry<br>Thursday · Kitchen<br>Friday · Living room and floors<br>Saturday · Dusting and overlooked areas<br>Sunday · Light reset and rest</p></div>`;
+ } else if(page==='shop'){
+ html=`<h2 class="section-title">TikTok Shop studio</h2><div class="stats"><div class="stat"><small>Commission (£)</small><strong>${money(data.shopRevenue)}</strong></div><div class="stat"><small>Orders</small><strong>${Number(data.shopOrders||0)}</strong></div><div class="stat"><small>Videos posted</small><strong>${Number(data.shopVideos||0)}</strong></div></div><div class="card"><h3>Update your results</h3>${field('Commission earned (£)','shopRevenue',data.shopRevenue,'number')}${field('Orders','shopOrders',data.shopOrders,'number')}${field('Videos posted','shopVideos',data.shopVideos,'number')}${textarea('Content ideas and hooks','contentIdeas',data.contentIdeas)}</div><div class="card"><h3>Weekly business checklist</h3>${checkList(data.shopTasks,'shop')}</div><p class="muted">Start with your phone, natural light and products you already own. Avoid spending essential living money on stock or equipment.</p>`;
+ } else if(page==='profile'){
+ html=`<h2 class="section-title">Your Life HQ profile</h2><div class="card">${field('App name','name',data.name)}${field('Daily caring commitment','careHours',data.careHours)}${textarea('Caring notes and support needs','careNote',data.careNote)}<p class="muted">Your routine should flex around caring. Consider asking your local council for a carer’s assessment and respite options if you are in England.</p><button class="btn secondary" onclick="exportData()">Export my data</button> <button class="btn secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"><p class="muted">Data is stored in this browser on this device. Export backups regularly. Clearing browser data can erase it. This version does not sync across devices.</p></div><div class="card"><h3>About this version</h3><p class="muted">Life HQ is a personal installable web app prototype. It is not yet published in the App Store. Native App Store distribution requires an Apple developer account, app packaging, testing and review.</p></div>`;
+ }
+ v.innerHTML=html;bind();document.getElementById('brand').textContent=data.name||'Life HQ';
+}
+function logExercise(k,v){if(v){data.workoutLog=(data.workoutLog||'')+new Date().toLocaleDateString()+': completed exercise '+k+'\\n';save()}}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life-hq-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...structuredClone(defaults),...JSON.parse(r.result)};save();show('profile')}catch(e){alert('Could not read that backup file.')}};r.readAsText(f)}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render('home');
+</script>
+</body></html>
